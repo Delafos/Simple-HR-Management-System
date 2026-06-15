@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Stay — Hotel Management System</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     TOAST CONTAINER
+     ============================================================ -->
+<div id="toast-container"></div>
+
+<!-- ============================================================
+     LOGIN SECTION
+     ============================================================ -->
+<div id="login-section">
+  <div class="login-card" id="login-card">
+
+    <!-- Logo -->
+    <div class="login-logo">
+      <div class="hotel-icon">🏨</div>
+      <h1>Luxury Stay</h1>
+      <p>Hotel Management System</p>
+    </div>
+
+    <!-- Form -->
+    <p class="login-heading">Sign in to your account</p>
+    <div class="form-group">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter username" autocomplete="username" />
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <div class="input-wrap">
+        <input type="password" id="password" placeholder="Enter password" autocomplete="current-password" />
+        <button class="toggle-pw" id="pw-toggle" onclick="togglePassword()" type="button" tabindex="-1">👁</button>
+      </div>
+    </div>
+
+    <button class="btn btn-primary" onclick="login()">Sign In</button>
+    <div class="login-error" id="login-error"></div>
+
+    <div class="login-divider"></div>
+
+    <!-- Demo Credentials -->
+    <p class="demo-label">Demo Accounts — click "Use" to fill credentials</p>
+
+    <div class="role-grid">
+      <div class="role-card" data-role="super_admin">
+        <div class="role-card-top">
+          <span class="role-card-icon">👑</span>
+          <span class="role-card-name">Super Admin</span>
+        </div>
+        <div class="role-card-creds">
+          <span>user</span>owner<br>
+          <span>pass</span>owner123
+        </div>
+        <button class="btn-use" onclick="useCredentials('owner','owner123')">Use →</button>
+      </div>
+
+      <div class="role-card" data-role="manager">
+        <div class="role-card-top">
+          <span class="role-card-icon">🏨</span>
+          <span class="role-card-name">Manager</span>
+        </div>
+        <div class="role-card-creds">
+          <span>user</span>manager<br>
+          <span>pass</span>manager123
+        </div>
+        <button class="btn-use" onclick="useCredentials('manager','manager123')">Use →</button>
+      </div>
+    </div>
+
+    <div class="role-grid" style="margin-top:8px">
+      <div class="role-card" data-role="receptionist">
+        <div class="role-card-top">
+          <span class="role-card-icon">🛎️</span>
+          <span class="role-card-name">Receptionist</span>
+        </div>
+        <div class="role-card-creds">
+          <span>user</span>reception<br>
+          <span>pass</span>reception123
+        </div>
+        <button class="btn-use" onclick="useCredentials('reception','reception123')">Use →</button>
+      </div>
+
+      <div class="role-card" data-role="employee">
+        <div class="role-card-top">
+          <span class="role-card-icon">👷</span>
+          <span class="role-card-name">Employee</span>
+        </div>
+        <div class="role-card-creds">
+          <span>user</span>electrician1<br>
+          <span>pass</span>demo123
+        </div>
+        <button class="btn-use" onclick="useCredentials('electrician1','demo123')">Use →</button>
+      </div>
+    </div>
+
+    <div class="role-grid-last" style="margin-top:8px">
+      <div class="role-card" data-role="guest">
+        <div class="role-card-top">
+          <span class="role-card-icon">🧳</span>
+          <span class="role-card-name">Guest</span>
+        </div>
+        <div class="role-card-creds">
+          <span>user</span>guest&nbsp;&nbsp;&nbsp;&nbsp;<br>
+          <span>pass</span>guest123
+        </div>
+        <button class="btn-use" onclick="useCredentials('guest','guest123')">Use →</button>
+      </div>
+    </div>
+
+  </div><!-- /login-card -->
+</div><!-- /login-section -->
+
+
+<!-- ============================================================
+     APP SECTION
+     ============================================================ -->
+<div id="app-section">
+  <aside id="sidebar"></aside>
+  <div class="sidebar-overlay"></div>
+
+  <div id="main-wrapper">
+    <header id="topbar"></header>
+
+    <main id="page-content">
+
+      <!-- ──────────────────────────────────────────────────
+           SUPER ADMIN PAGES
+           ────────────────────────────────────────────────── -->
+
+      <!-- Admin: Dashboard -->
+      <div class="page" id="page-admin-dashboard" data-title="Dashboard">
+        <div class="page-header">
+          <h2>Hotel Overview</h2>
+          <p>Real-time snapshot of Luxury Stay Hotel</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-label">Total Revenue</div>
+            <div class="stat-value" id="admin-stat-revenue">—</div>
+            <div class="stat-sub">All-time (12 months)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🧳</div>
+            <div class="stat-label">Total Guests</div>
+            <div class="stat-value" id="admin-stat-guests">—</div>
+            <div class="stat-sub">Currently registered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-label">Employees</div>
+            <div class="stat-value" id="admin-stat-employees">—</div>
+            <div class="stat-sub">Active staff members</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📈</div>
+            <div class="stat-label">Occupancy Rate</div>
+            <div class="stat-value" id="admin-stat-occupancy">—</div>
+            <div class="stat-sub stat-trend up">↑ vs last month</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🛏️</div>
+            <div class="stat-label">Available Rooms</div>
+            <div class="stat-value" id="admin-stat-available">—</div>
+            <div class="stat-sub">Ready for check-in</div>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="chart-card">
+            <h3>Monthly Revenue</h3>
+            <div class="chart-wrap"><canvas id="revenue-chart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Room Status</h3>
+            <div class="chart-wrap"><canvas id="occupancy-chart"></canvas></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin: Rooms -->
+      <div class="page" id="page-admin-rooms" data-title="Rooms">
+        <div class="page-header">
+          <h2>All Rooms</h2>
+          <p>Full inventory of hotel rooms</p>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Room Inventory</h3>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Room</th><th>Type</th><th>Floor</th>
+              <th>Price</th><th>Capacity</th><th>Status</th>
+            </tr></thead>
+            <tbody id="admin-rooms-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin: Employees -->
+      <div class="page" id="page-admin-employees" data-title="Employees">
+        <div class="page-header">
+          <h2>All Employees</h2>
+          <p>Hotel staff directory</p>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Staff Directory</h3>
+            <div class="table-controls">
+              <input class="search-input" type="text" placeholder="Search staff…"
+                oninput="renderAdminEmployees(this.value.toLowerCase())" />
+            </div>
+          </div>
+          <table>
+            <thead><tr>
+              <th>ID</th><th>Name</th><th>Department</th>
+              <th>Role</th><th>Salary</th><th>Status</th>
+            </tr></thead>
+            <tbody id="admin-employees-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin: Guests -->
+      <div class="page" id="page-admin-guests" data-title="Guests">
+        <div class="page-header">
+          <h2>All Guests</h2>
+          <p>Registered hotel guests</p>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Guest Registry</h3>
+            <div class="table-controls">
+              <input class="search-input" type="text" placeholder="Search guests…"
+                oninput="renderAdminGuests(this.value.toLowerCase())" />
+            </div>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Name</th><th>Email</th><th>Phone</th>
+              <th>Room</th><th>Check-in</th><th>Check-out</th>
+            </tr></thead>
+            <tbody id="admin-guests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- ──────────────────────────────────────────────────
+           MANAGER PAGES
+           ────────────────────────────────────────────────── -->
+
+      <!-- Manager: Overview -->
+      <div class="page" id="page-mgr-overview" data-title="Overview">
+        <div class="page-header">
+          <h2>Operations Overview</h2>
+          <p>Manage rooms and staff from here</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Available Rooms</div>
+            <div class="stat-value" id="mgr-stat-available">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔴</div>
+            <div class="stat-label">Occupied Rooms</div>
+            <div class="stat-value" id="mgr-stat-occupied">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-label">Total Employees</div>
+            <div class="stat-value" id="mgr-stat-employees">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manager: Rooms -->
+      <div class="page" id="page-mgr-rooms" data-title="Rooms">
+        <div class="page-header">
+          <h2>Room Management</h2>
+          <p>Update room availability status</p>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>All Rooms</h3>
+            <div class="table-controls">
+              <select class="status-select" onchange="renderManagerRooms(this.value)">
+                <option value="all">All Statuses</option>
+                <option value="available">Available</option>
+                <option value="occupied">Occupied</option>
+                <option value="reserved">Reserved</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Room</th><th>Type</th><th>Price</th><th>Status</th>
+            </tr></thead>
+            <tbody id="mgr-rooms-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Manager: Employees -->
+      <div class="page" id="page-mgr-employees" data-title="Employees">
+        <div class="page-header">
+          <h2>Employee Management</h2>
+          <p>Add or remove staff members</p>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Staff List</h3>
+            <div class="table-controls">
+              <input class="search-input" type="text" placeholder="Search staff…"
+                oninput="renderManagerEmployees(this.value.toLowerCase())" />
+              <button class="btn btn-primary btn-sm" onclick="openAddEmployeeModal()">+ Add Employee</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Name</th><th>Department</th><th>Role</th>
+              <th>Salary</th><th>Status</th><th>Action</th>
+            </tr></thead>
+            <tbody id="mgr-employees-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- ──────────────────────────────────────────────────
+           RECEPTIONIST PAGES
+           ────────────────────────────────────────────────── -->
+
+      <!-- Reception: Dashboard -->
+      <div class="page" id="page-rec-dashboard" data-title="Front Desk">
+        <div class="page-header">
+          <h2>Front Desk</h2>
+          <p>Room overview and quick stats</p>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">🛏️</div>
+            <div class="stat-label">Total Rooms</div>
+            <div class="stat-value" id="rec-stat-total">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-label">Available</div>
+            <div class="stat-value" id="rec-stat-available">—</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🔴</div>
+            <div class="stat-label">Occupied</div>
+            <div class="stat-value" id="rec-stat-occupied">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Reception: Register Guest -->
+      <div class="page" id="page-rec-register" data-title="Register Guest">
+        <div class="page-header">
+          <h2>Register New Guest</h2>
+          <p>Fill in the form to check in a new guest</p>
+        </div>
+        <div class="table-card" style="max-width:560px">
+          <div class="table-header"><h3>Guest Information</h3></div>
+          <form id="form-guest-reg" onsubmit="event.preventDefault(); submitGuestRegistration();" style="padding:24px">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <input type="text" id="reg-name" placeholder="e.g. John Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="reg-email">Email</label>
+                <input type="email" id="reg-email" placeholder="guest@email.com" required />
+              </div>
+              <div class="form-group">
+                <label for="reg-phone">Phone</label>
+                <input type="tel" id="reg-phone" placeholder="555-0100" required />
+              </div>
+              <div class="form-group">
+                <label for="reg-room">Assign Room</label>
+                <select id="reg-room" required>
+                  <option value="">Select a room</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reg-checkin">Check-in Date</label>
+                <input type="date" id="reg-checkin" required />
+              </div>
+              <div class="form-group">
+                <label for="reg-checkout">Check-out Date</label>
+                <input type="date" id="reg-checkout" required />
+              </div>
+            </div>
+            <div style="margin-top:20px">
+              <button type="submit" class="btn btn-primary" style="max-width:200px">Register Guest</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Reception: Guest List -->
+      <div class="page" id="page-rec-guests" data-title="Guest List">
+        <div class="page-header">
+          <h2>Guest List</h2>
+          <p>All registered guests</p>
+        </div>
+        <div class="table-card">
+          <div class="table-header">
+            <h3>Registered Guests</h3>
+            <div class="table-controls">
+              <input class="search-input" type="text" placeholder="Search guests…"
+                oninput="renderGuestList(this.value.toLowerCase())" />
+              <button class="btn btn-secondary btn-sm"
+                onclick="showSection('page-rec-register'); populateRoomDropdown()">
+                + New Guest
+              </button>
+            </div>
+          </div>
+          <table>
+            <thead><tr>
+              <th>Name</th><th>Email</th><th>Phone</th>
+              <th>Room</th><th>Check-in</th><th>Check-out</th>
+            </tr></thead>
+            <tbody id="rec-guests-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+
+      <!-- ──────────────────────────────────────────────────
+           EMPLOYEE PAGE
+           ────────────────────────────────────────────────── -->
+      <div class="page" id="page-emp-profile" data-title="My Profile">
+        <div class="page-header">
+          <h2>My Profile</h2>
+          <p>Your employment details at Luxury Stay</p>
+        </div>
+        <div id="emp-profile-content"></div>
+      </div>
+
+
+      <!-- ──────────────────────────────────────────────────
+           GUEST PAGE
+           ────────────────────────────────────────────────── -->
+      <div class="page" id="page-guest-reservation" data-title="My Reservation">
+        <div class="page-header">
+          <h2>My Reservation</h2>
+          <p>Your current stay at Luxury Stay Hotel</p>
+        </div>
+        <div id="guest-reservation-content"></div>
+      </div>
+
+    </main><!-- /page-content -->
+  </div><!-- /main-wrapper -->
+</div><!-- /app-section -->
+
+
+<!-- ============================================================
+     ADD EMPLOYEE MODAL
+     ============================================================ -->
+<div class="modal-overlay" id="modal-add-employee" onclick="if(event.target===this) closeAddEmployeeModal()">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Add New Employee</h3>
+      <button class="modal-close" onclick="closeAddEmployeeModal()">✕</button>
+    </div>
+    <form id="form-add-employee" onsubmit="event.preventDefault()">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label for="emp-name">Full Name</label>
+          <input type="text" id="emp-name" placeholder="e.g. Jane Doe" />
+        </div>
+        <div class="form-group">
+          <label for="emp-dept">Department</label>
+          <select id="emp-dept">
+            <option value="">Select department</option>
+            <option>Front Office</option>
+            <option>Housekeeping</option>
+            <option>Maintenance</option>
+            <option>Food & Beverage</option>
+            <option>Security</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="emp-role">Role / Position</label>
+          <input type="text" id="emp-role" placeholder="e.g. Receptionist" />
+        </div>
+        <div class="form-group">
+          <label for="emp-salary">Monthly Salary ($)</label>
+          <input type="number" id="emp-salary" placeholder="e.g. 2800" min="1000" />
+        </div>
+      </div>
+    </form>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="closeAddEmployeeModal()">Cancel</button>
+      <button class="btn btn-primary" style="max-width:160px" onclick="submitAddEmployee()">Add Employee</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ============================================================
+     SCRIPTS — order matters
+     ============================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/dashboard.js"></script>
+
+</body>
+</html>
